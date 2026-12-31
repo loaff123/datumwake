@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Datumwake</title>
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap line">
+        <div class="brand">
+          <svg
+            viewBox="0 0 48 40"
+            width="43"
+            height="36"
+            fill="none"
+            stroke-width="3"
+            aria-hidden="true"
+          >
+            <path d="M1 24H18V10H47M1 32H31V18H47" stroke="#236a71" />
+            <path d="M11 3V38" stroke="#b44119" />
+            <path d="M2 6H20" stroke="#b44119" />
+          </svg>
+          <h1>Datumwake</h1>
+        </div>
+        <div class="actions">
+          <button id="language" lang="zh-Hans">简体中文</button>
+          <button id="download" class="solid" disabled>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M10 1V12M5 8l5 5 5-5M3 13v4h14v-4" /></svg
+            ><span data-i="download"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro line">
+        <div>
+          <h2 data-i="title"></h2>
+          <p data-i="subtitle"></p>
+        </div>
+        <label
+          ><span data-i="record"></span
+          ><select id="preset">
+            <option value="bay" data-i="bay"></option>
+            <option value="century" data-i="century"></option>
+            <option value="synthetic" data-i="synthetic"></option>
+            <option value="custom" disabled data-i="custom"></option></select
+        ></label>
+      </div>
+      <div id="status" role="status"></div>
+      <div id="workspace" hidden>
+        <div class="overview">
+          <section class="plot card">
+            <div class="line top">
+              <div class="tabs" role="group" data-label="metric">
+                <button id="trend" data-i="trend"></button>
+                <button id="acceleration" data-i="acceleration"></button>
+              </div>
+              <div class="tabs" role="group" data-label="side">
+                <button id="low" data-i="low"></button>
+                <button id="high" data-i="high"></button>
+              </div>
+            </div>
+            <div class="line caption">
+              <h3 data-i="level"></h3>
+              <small id="coverage"></small>
+            </div>
+            <div id="legend">
+              <span><i></i><span data-i="input"></span></span
+              ><span><i></i><span data-i="modified"></span></span
+              ><span><b>◆</b> <span data-i="anchor"></span></span>
+            </div>
+            <svg
+              id="chart"
+              role="img"
+              aria-labelledby="chartTitle chartDesc"
+              viewBox="0 0 720 340"
+            ></svg>
+            <div class="scrub">
+              <div class="line">
+                <label for="month"><span data-i="inspect"></span> <strong id="date"></strong></label>
+                <span id="sample"></span>
+              </div>
+              <input id="month" type="range" min="0" step="1" value="0" />
+            </div>
+            <p id="source"></p>
+          </section>
+          <aside>
+            <section class="readout card" aria-live="polite" aria-atomic="true">
+              <div class="line">
+                <h3 id="measure"></h3>
+                <small id="unit"></small>
+              </div>
+              <div class="line value"><span data-i="original"></span><strong id="base"></strong></div>
+              <div class="line bounds">
+                <div><span data-i="minimum"></span><strong id="minimum"></strong></div>
+                <div><span data-i="maximum"></span><strong id="maximum"></strong></div>
+              </div>
+              <p id="finding"></p>
+              <p class="threshold"><span data-i="touch"></span> <strong id="touch"></strong></p>
+            </section>
+            <section class="controls card">
+              <h3 data-i="limits"></h3>
+              <form id="parameters">
+                <div class="pair">
+                  <label
+                    ><span data-i="jump"></span
+                    ><input id="jump" type="number" min="1" max="500" step="1" required
+                  /></label>
+                  <label
+                    ><span data-i="budget"></span
+                    ><input id="budget" type="number" min="0" max="12" step="1" required
+                  /></label>
+                  <label
+                    ><span data-i="gap"></span
+                    ><input id="gap" type="number" min="1" max="2400" step="1" required
+                  /></label>
+                  <label
+                    ><span data-i="levels"></span
+                    ><input id="levels" type="number" min="1" max="6" step="1" required
+                  /></label>
+                </div>
+                <label
+                  ><span data-i="anchors"></span
+                  ><input type="text" id="anchors" maxlength="16000" aria-describedby="anchorHint"
+                /></label>
+                <small id="anchorHint" data-i="anchorHint"></small>
+                <p id="formError" role="alert"></p>
+                <button class="solid" id="apply" type="submit" data-i="apply"></button>
+              </form>
+            </section>
+          </aside>
+        </div>
+        <div class="secondary">
+          <section class="card profile">
+            <h3 data-i="profile"></h3>
+            <p id="profileHint"></p>
+            <div id="profile" role="group" data-label="profile"></div>
+          </section>
+          <section class="card changes">
+            <div class="line">
+              <h3 data-i="steps"></h3>
+              <small id="limitTag"><span data-i="atMost"></span> <span id="selected"></span></small>
+            </div>
+            <p id="direction"></p>
+            <ol id="steps"></ol>
+          </section>
+        </div>
+        <section class="card check line">
+          <div>
+            <h3 id="checkHeading"></h3>
+            <p id="checkDetails"></p>
+            <p><strong id="checkDate"></strong> <span id="checkRange"></span></p>
+          </div>
+          <button id="addAnchor"></button>
+        </section>
+        <p id="caution" data-i="caution"></p>
+        <details id="guide">
+          <summary data-i="guide"></summary>
+          <p data-i="g1"></p>
+          <p data-i="g2"></p>
+          <p data-i="g3"></p>
+          <p data-i="g4"></p>
+        </details>
+      </div>
+      <details id="editor">
+        <summary data-i="editor"></summary>
+        <p data-i="schema" id="schema"></p>
+        <p data-i="schema2"></p>
+        <label for="json" data-i="json"></label>
+        <textarea id="json" aria-describedby="schema" rows="10" spellcheck="false"></textarea>
+        <div id="error" role="alert"></div>
+        <div class="actions">
+          <button id="load" data-i="load" class="solid"></button
+          ><button id="reset" data-i="reset"></button>
+        </div>
+      </details>
+    </main>
+    <footer class="wrap line">
+      <span data-i="privacy"></span><a href="./LICENSE" data-i="license"></a>
+    </footer>
+  </body>
+</html>
