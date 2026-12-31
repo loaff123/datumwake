@@ -1,5 +1,7 @@
 # Datumwake
 
+[Open the explorer · 在线体验](https://loaff123.github.io/datumwake/)
+
 Four hypothetical changes of up to 20 mm can reverse the fitted acceleration of San Francisco’s 1980–2025 monthly sea levels under the assumptions below. The linear trend stays positive. Datumwake computes both limits, shows the changes that attain them and asks which additional survey record could narrow the range most.
 
 Use this before interpreting a coefficient when historical gauge reference levels are uncertain. The scenarios do **not** establish any error at this station. The ranges describe sensitivity to the chosen assumptions. They carry no probability or confidence level.
